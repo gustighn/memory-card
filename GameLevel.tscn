@@ -1,0 +1,78 @@
+[gd_scene format=3 uid="uid://mtdnd8fq6ase"]
+
+[ext_resource type="Script" uid="uid://dpuvfnskn4wtu" path="res://GameLevel.gd" id="1_8rm5k"]
+[ext_resource type="PackedScene" uid="uid://b4xfvipf62p50" path="res://Card.tscn" id="2_a10m6"]
+[ext_resource type="Texture2D" uid="uid://p3fmdkmkw6ce" path="res://assets/images/kartu-default-000.png" id="3_7fann"]
+[ext_resource type="Texture2D" uid="uid://cc1dr2532tmfu" path="res://assets/images/kartu-terbuka-000.png" id="4_uursr"]
+[ext_resource type="Texture2D" uid="uid://ccwhl30h3fis4" path="res://assets/images/kartu-terbuka-001.png" id="5_oushr"]
+[ext_resource type="Texture2D" uid="uid://5r0pr3v7iho3" path="res://assets/images/kartu-terbuka-002.png" id="6_erks7"]
+[ext_resource type="Texture2D" uid="uid://cku7hptjm2g68" path="res://assets/images/kartu-terbuka-003.png" id="7_1lxam"]
+[ext_resource type="Texture2D" uid="uid://bgnxu2cpjd4w7" path="res://assets/images/kartu-terbuka-004.png" id="8_aampj"]
+[ext_resource type="Texture2D" uid="uid://trf1c4d1twaw" path="res://assets/images/kartu-terbuka-005.png" id="9_kl6no"]
+[ext_resource type="Texture2D" uid="uid://bcnld47t74n5i" path="res://assets/images/desktop_game_background-default-000.png" id="10_q3ywl"]
+[ext_resource type="Texture2D" uid="uid://clnqt1mm4j7ku" path="res://assets/images/panelmenang-default-000.png" id="11_b5fuu"]
+[ext_resource type="Texture2D" uid="uid://c4beujdpejuu5" path="res://assets/images/panelkalah-default-000.png" id="12_so3we"]
+
+[node name="GameLevel" type="Control" unique_id=1525219314]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_8rm5k")
+card_scene = ExtResource("2_a10m6")
+card_back_texture = ExtResource("3_7fann")
+card_front_textures = Array[Texture2D]([ExtResource("4_uursr"), ExtResource("5_oushr"), ExtResource("6_erks7"), ExtResource("7_1lxam"), ExtResource("8_aampj"), ExtResource("9_kl6no")])
+
+[node name="Background" type="TextureRect" parent="." unique_id=1513413172]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("10_q3ywl")
+
+[node name="GridContainer" type="GridContainer" parent="." unique_id=1724520911]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+columns = 4
+
+[node name="HUD" type="HBoxContainer" parent="." unique_id=159565106]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 119.0
+grow_horizontal = 2
+
+[node name="ScoreLabel" type="Label" parent="HUD" unique_id=15352874]
+layout_mode = 2
+
+[node name="TurnLabel" type="Label" parent="HUD" unique_id=629731866]
+layout_mode = 2
+
+[node name="TimerLabel" type="Label" parent="HUD" unique_id=941515321]
+layout_mode = 2
+
+[node name="WinPanel" type="TextureRect" parent="." unique_id=915033845]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+texture = ExtResource("11_b5fuu")
+
+[node name="LosePanel" type="TextureRect" parent="." unique_id=1728771651]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+texture = ExtResource("12_so3we")
